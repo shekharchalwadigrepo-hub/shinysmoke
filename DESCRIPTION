@@ -1,0 +1,38 @@
+Package: shinysmoke
+Title: Smoke Testing for Shiny Applications
+Version: 0.1.0
+Authors@R: 
+    person("Shekhar Eranna", "Chalwadi", email = "skrchalwadicg@gmail.com", role = c("aut", "cre"))
+Description: Provides lightweight smoke testing utilities for Shiny applications.
+    Smoke tests verify that an application starts successfully, becomes idle,
+    and that critical UI elements are present. This is analogous to smoke tests
+    for web services such as FastAPI. Built on top of the 'shinytest2' package
+    for reliable headless browser interaction.
+License: MIT + file LICENSE
+URL: https://github.com/shekharchalwadigrepo-hub/shinysmoke
+BugReports: https://github.com/shekharchalwadigrepo-hub/shinysmoke/issues
+Depends: R (>= 4.1.0)
+Imports:
+    shiny,
+    shinytest2 (>= 0.4.0),
+    cli,
+    httr2,
+    rlang,
+    base64enc,
+    htmltools
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    spelling,
+    teal,
+    teal.data,
+    rhino,
+    shinyMobile
+VignetteBuilder: knitr
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Config/testthat/edition: 3
+Config/Needs/website: pkgdown

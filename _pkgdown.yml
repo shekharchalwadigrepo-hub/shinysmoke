@@ -1,0 +1,32 @@
+url: https://shekharchalwadigrepo-hub.github.io/shinysmoke
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+home:
+  title: Smoke testing for Shiny applications
+  description: Lightweight smoke tests for Shiny apps (plain, golem, teal, Rhino, shinyMobile, modules)
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Main functions
+    contents:
+      - smoke_test
+      - smoke_test_steps
+      - smoke_test_url
+      - browser_available
+  - title: Example runners
+    contents:
+      - run_example_app
+      - run_example_teal_app
+      - run_example_rhino_app
+      - run_example_mobile_app
+
+articles:
+  - title: Getting started
+    contents:
+      - getting-started

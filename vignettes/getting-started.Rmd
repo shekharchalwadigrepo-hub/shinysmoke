@@ -1,0 +1,231 @@
+---
+title: "Getting started with shinysmoke"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with shinysmoke}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(shinysmoke)
+```
+
+# Introduction
+
+Smoke tests answer a simple but important question: *does the Shiny application start and serve its basic user interface without crashing?*
+
+They are deliberately shallow and fast. Full end-to-end and snapshot testing is still best done with `{shinytest2}`. `{shinysmoke}` provides convenient high-level wrappers for the common "is it alive?" check.
+
+# Basic usage
+
+```{r eval=FALSE}
+# Test a local application
+smoke_test("path/to/myapp")
+
+# Require specific elements to be present
+smoke_test(
+  "path/to/myapp",
+  check_selectors = c("h1", "#plot", ".btn")
+)
+
+# Test an application created by a function
+smoke_test(myPackage::run_app)
+```
+
+# More examples
+
+## Slow-starting applications
+
+Some applications take longer to initialize (large data, many modules, etc.). Increase the timeout:
+
+```{r eval=FALSE}
+smoke_test(
+  "path/to/heavy_app",
+  timeout = 90,
+  check_selectors = c("#main-content", "#sidebar")
+)
+```
+
+## Forcing a port
+
+```{r eval=FALSE}
+smoke_test(
+  "path/to/app",
+  port = 3838,
+  check_selectors = c("h2")
+)
+```
+
+## Quiet mode
+
+Useful when you want minimal output in CI logs:
+
+```{r eval=FALSE}
+smoke_test("path/to/app", quiet = TRUE)
+smoke_test_url("http://127.0.0.1:3838", quiet = TRUE)
+```
+
+## Passing extra options to AppDriver
+
+You can pass any additional arguments that `shinytest2::AppDriver$new()` accepts:
+
+```{r eval=FALSE}
+smoke_test(
+  "path/to/app",
+  height = 900,
+  width = 1400,
+  check_selectors = c("#plot")
+)
+```
+
+## Deployed applications
+
+```{r eval=FALSE}
+# shinyapps.io / Posit Connect / custom host
+smoke_test_url("https://my-org.shinyapps.io/my-app/")
+
+# Cold-start friendly timeout
+smoke_test_url(
+  "https://connect.example.com/content/my-app/",
+  timeout = 60
+)
+```
+
+## Using the bundled example
+
+```{r eval=FALSE}
+app_path <- system.file("example_app", package = "shinysmoke")
+smoke_test(
+  app_path,
+  check_selectors = c("h2", "#plot", "#n", "#go")
+)
+```
+
+## Multi-step smoke tests
+
+For a short critical path (set an input, click a button, verify something happened) without writing a full `{shinytest2}` test:
+
+```{r eval=FALSE}
+smoke_test_steps(
+  app = "path/to/app",
+  steps = function(app) {
+    app$set_inputs(n = 75)
+    app$click("go")
+    app$wait_for_idle()
+  },
+  check_selectors = c("#plot", "#go")
+)
+```
+
+## Framework-specific patterns
+
+### teal
+
+```{r eval=FALSE}
+if (requireNamespace("teal", quietly = TRUE)) {
+  app <- run_example_teal_app()
+  smoke_test(app)
+}
+
+# Real teal app
+# app <- teal::init(data = teal_data(...), modules = modules(...))
+# smoke_test(shiny::shinyApp(app$ui, app$server))
+```
+
+### shinyMobile
+
+```{r eval=FALSE}
+smoke_test(run_example_mobile_app())
+
+# Real shinyMobile app using f7Page
+# ui <- shinyMobile::f7Page(...)
+# smoke_test(shiny::shinyApp(ui, server))
+```
+
+### Rhino
+
+```{r eval=FALSE}
+# Bundled example that follows a Rhino-like layout
+smoke_test(run_example_rhino_app())
+
+# Real Rhino project
+# smoke_test("path/to/rhino/project")   # directory containing app.R
+# or
+# smoke_test(rhino::app)
+```
+
+### Golem / package functions
+
+```{r eval=FALSE}
+smoke_test(myPackage::run_app)
+app <- run_example_app()
+smoke_test(app)
+```
+
+## Modular applications
+
+```{r eval=FALSE}
+mod_path <- system.file("example_module_app", package = "shinysmoke")
+smoke_test(
+  mod_path,
+  check_selectors = c("#hist1-hist", "#hist1-bins", "h3")
+)
+```
+
+## Keep the driver for custom follow-up
+
+```{r eval=FALSE}
+driver <- smoke_test(
+  "path/to/app",
+  stop = FALSE,
+  check_selectors = c("#plot")
+)
+driver$set_inputs(n = 40)
+driver$click("go")
+driver$wait_for_idle()
+driver$stop()
+```
+
+# Checking a running application
+
+```{r eval=FALSE}
+smoke_test_url("http://127.0.0.1:3838")
+```
+
+# Integration with testthat
+
+```{r eval=FALSE}
+test_that("application passes smoke test", {
+  skip_on_cran()  # requires a Chromium browser
+  app_path <- system.file("example_app", package = "shinysmoke")
+  expect_no_error(
+    smoke_test(
+      app_path,
+      check_selectors = c("#plot", "h2"),
+      quiet = TRUE
+    )
+  )
+})
+
+test_that("deployed app is reachable", {
+  skip_on_cran()
+  skip_if_offline()
+  expect_true(
+    smoke_test_url("https://example.com/my-shiny-app/", timeout = 30)
+  )
+})
+```
+
+# Notes for CRAN and continuous integration
+
+Tests that launch a headless browser must be skipped on CRAN because a Chromium browser is not guaranteed to be available on the check machines. This is the same approach used by `{shinytest2}`.
+
+On your own CI (GitHub Actions, etc.) make sure Chromium or Chrome is installed before running the tests.

@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^cran-comments\.md$
+^\.github$
+^\.gitignore$
+^README\.md$
+^NEWS\.md$
+^CONTRIBUTING\.md$
+^_pkgdown\.yml$
+^vignettes/.*\.html$
+^vignettes/.*\.R$
