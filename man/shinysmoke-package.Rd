@@ -23,5 +23,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Shekhar Eranna Chalwadi \email{skrchalwadicg@gmail.com}
 
+Authors:
+\itemize{
+  \item Shekhar Eranna Chalwadi \email{skrchalwadicg@gmail.com}
+}
+
 }
 \keyword{internal}
