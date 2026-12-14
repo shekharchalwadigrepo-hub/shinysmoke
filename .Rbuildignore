@@ -3,7 +3,7 @@
 ^cran-comments\.md$
 ^\.github$
 ^\.gitignore$
-^README\.md$
+^LICENSE\.md$
 ^NEWS\.md$
 ^CONTRIBUTING\.md$
 ^_pkgdown\.yml$

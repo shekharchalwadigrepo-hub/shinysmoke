@@ -6,4 +6,4 @@
 * Multi-tab support via `tabs` and `tab_check_selectors` arguments (clicks tabs, verifies content, captures screenshots of each tab).
 * Example runners for plain Shiny, modules, multi-tab, golem-style, teal, Rhino-style, and shinyMobile-style apps.
 * `browser_available()` helper.
-* GitHub Actions workflow for continuous integration.
+* GitHub Actions CI/CD workflows for R-CMD-check (with Chrome) and pkgdown.

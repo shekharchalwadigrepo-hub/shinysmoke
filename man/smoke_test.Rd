@@ -58,9 +58,9 @@ is a vector of CSS selectors that must exist after that tab is activated.}
 \value{
 A list of class \code{shinysmoke_result} with elements:
 \describe{
-\item{app}{The \code{AppDriver} object (already stopped if \code{stop = TRUE}).}
-\item{report}{Character path to the HTML report, or \code{NULL}.}
-\item{status}{Character: \code{"passed"} or \code{"failed"}.}
+  \item{app}{The \code{AppDriver} object (already stopped if \code{stop = TRUE}).}
+  \item{report}{Character path to the HTML report, or \code{NULL}.}
+  \item{status}{Character: \code{"passed"} or \code{"failed"}.}
 }
 }
 \description{
@@ -71,18 +71,8 @@ with screenshots is generated.
 }
 \examples{
 \dontrun{
-# Basic smoke test
 result <- smoke_test(run_example_app())
-
-# Multi-tab smoke test with screenshots of every tab
-result <- smoke_test(
-  "path/to/multi_tab_app",
-  tabs = c(".nav-link[data-value='plot']", ".nav-link[data-value='summary']"),
-  tab_check_selectors = list(
-    ".nav-link[data-value='plot']" = c("#plot"),
-    ".nav-link[data-value='summary']" = c("#summary_table")
-  )
-)
-browseURL(result$report)
+result$report   # path to HTML report
+result$status
 }
 }

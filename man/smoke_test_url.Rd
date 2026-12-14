@@ -7,22 +7,40 @@
 smoke_test_url(url, timeout = 15, expected_status = 200L, quiet = FALSE)
 }
 \arguments{
-\item{url}{Full URL of the Shiny application.}
+\item{url}{Character string. Full URL of the Shiny application
+(for example \code{"http://127.0.0.1:3838"}).}
 
-\item{timeout}{Maximum seconds to wait for a response.}
+\item{timeout}{Maximum number of seconds to wait for a response.
+Default is 15.}
 
-\item{expected_status}{Expected HTTP status code.}
+\item{expected_status}{Expected HTTP status code. Default is 200.}
 
-\item{quiet}{Logical. Suppress messages if \code{TRUE}.}
+\item{quiet}{Logical. If \code{TRUE}, suppress informational messages.
+Default is \code{FALSE}.}
 }
 \value{
-\code{TRUE} invisibly on success.
+\code{TRUE} invisibly on success. Throws an error on failure.
 }
 \description{
-Health-check a running Shiny application by URL
+Sends an HTTP request to the root of a running Shiny application and
+verifies that it returns the expected status code. Useful for already
+started local applications or deployed applications.
 }
 \examples{
 \dontrun{
+# Basic health check
 smoke_test_url("http://127.0.0.1:3838")
+
+# Check a deployed application with a longer timeout
+smoke_test_url(
+  "https://myapp.shinyapps.io/",
+  timeout = 30
+)
+
+# Expect a non-200 status (rarely needed)
+smoke_test_url("http://127.0.0.1:3838", expected_status = 200)
+
+# Quiet mode
+smoke_test_url("http://127.0.0.1:3838", quiet = TRUE)
 }
 }
